@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: Resiliencia y Vida de Horace Pippin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lato&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #005088; --accent: #f3f0df; --text: #333; }
+        body { font-family: 'Lato', sans-serif; background-color: #e2e8f0; margin: 0; padding: 20px; color: var(--text); }
+        .container { max-width: 800px; background: white; margin: 0 auto; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        header { border-bottom: 3px solid var(--primary); margin-bottom: 30px; padding-bottom: 10px; }
+        h1 { font-family: 'Poppins', sans-serif; color: var(--primary); margin: 0; font-size: 28px; }
+        .student-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; background: var(--accent); padding: 20px; border-radius: 8px; }
+        .student-info input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        .question { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--primary); }
+        textarea { width: 100%; height: 80px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; resize: vertical; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 6px; font-size: 18px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s; }
+        button:hover { background: #003a63; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Examen de EPT: Horace Pippin y la Resiliencia</h1>
+        <p>Analiza la vida del artista y su capacidad para superar la adversidad.</p>
+    </header>
+
+    <div class="student-info">
+        <input type="text" id="nombreAlumno" placeholder="Nombre completo del alumno" required>
+        <input type="text" id="gradoAlumno" placeholder="Grado y Sección" required>
+    </div>
+
+    <form id="examenForm">
+        <!-- Preguntas Generadas -->
+        <div id="preguntasContainer"></div>
+        <button type="button" onclick="generarWord()">Finalizar y Descargar Respuestas (.doc)</button>
+    </form>
+</div>
+
+<script>
+    const preguntas = [
+        "1. ¿En qué ciudad nació Horace Pippin y en qué año?",
+        "2. ¿Qué gran conflicto bélico marcó su vida y a qué regimiento perteneció?",
+        "3. ¿Qué cualidad física perdió Horace Pippin tras ser herido en la guerra?",
+        "4. A pesar de su herida, ¿qué técnica innovadora utilizó inicialmente para volver a crear arte?",
+        "5. ¿Cómo demostró resiliencia al intentar pintar con un brazo paralizado?",
+        "6. ¿Qué temas históricos solía plasmar en sus cuadros?",
+        "7. ¿Qué importancia tuvo la fe y la religión en su obra?",
+        "8. Horace era un artista 'autodidacta'. ¿Qué significa esta cualidad en su éxito?",
+        "9. ¿Cómo utilizó el arte como una forma de terapia para su salud mental tras la guerra?",
+        "10. ¿Cuál fue el primer cuadro que terminó tras la guerra y cuánto tiempo tardó?",
+        "11. ¿Qué crítico de arte o artista famoso lo descubrió en una exposición local?",
+        "12. ¿Qué cualidad de su personalidad le permitió seguir pintando cuando nadie conocía su trabajo?",
+        "13. ¿Cómo reflejaba en su pintura la vida cotidiana de la comunidad afroamericana?",
+        "14. ¿Qué obstáculos sociales (además de los físicos) tuvo que superar debido a la época en que vivió?",
+        "15. ¿Cómo ayudó su éxito a abrir puertas a otros artistas afroamericanos?",
+        "16. ¿Qué mensaje de superación transmite su obra 'The War Log'?",
+        "17. ¿Por qué se dice que su arte es 'directo y honesto'?",
+        "18. ¿Cuál fue su reacción ante la fama que recibió al final de su vida?",
+        "19. Define con tus palabras la mayor lección de vida que te deja Horace Pippin.",
+        "20. ¿Cómo podrías aplicar la resiliencia de Pippin en tu propio proyecto de EPT?"
+    ];
+
+    const container = document.getElementById('preguntasContainer');
+    preguntas.forEach((p, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `<label>${p}</label><textarea id="res_${index}" placeholder="Escribe tu respuesta aquí..."></textarea>`;
+        container.appendChild(div);
+    });
+
+    function generarWord() {
+        const nombre = document.getElementById('nombreAlumno').value;
+        const grado = document.getElementById('gradoAlumno').value;
+
+        if(!nombre || !grado) {
+            alert("Por favor, ingresa tu nombre y grado.");
+            return;
+        }
+
+        let contenido = `EXAMEN DE BIOGRAFÍA: HORACE PIPPIN\n`;
+        contenido += `Alumno: ${nombre}\n`;
+        contenido += `Grado: ${grado}\n`;
+        contenido += `------------------------------------------\n\n`;
+
+        preguntas.forEach((p, index) => {
+            const respuesta = document.getElementById(`res_${index}`).value;
+            contenido += `${p}\nRespuesta: ${respuesta}\n\n`;
+        });
+
+        // Crear el archivo Blob para descarga
+        const blob = new Blob(['\ufeff', contenido], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `Examen_Pippin_${nombre.replace(/ /g, "_")}.doc`;
+        link.click();
+    }
+</script>
+
+</body>
+</html>
